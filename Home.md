@@ -11,8 +11,58 @@
 
 ![hjhj drawio (2)](https://user-images.githubusercontent.com/110447788/200188742-62dda45a-548d-4a8b-a0f9-c68fff568086.png)
 
-**Code Snippet:**
+**Code Snippet:**      
 
+                  class initiator extends uvm_component;
+
+                 `uvm_component_utils(initiator)
+
+                  uvm_tlm_time delay;
+                  seq_item req;
+
+                  // Declare a blocking initiator socket
+                  uvm_tlm_b_initiator_socket #(seq_item) socket_i;
+
+                  function new(string name = "initiator", uvm_component parent = null);
+                  super.new(name, parent);
+                  endfunction
+
+                  function void build_phase(uvm_phase phase);
+                  super.build_phase(phase);
+                  //Create an instance of the socket
+                  socket_i = new("socket_i", this);
+                  delay = new("delay");
+                  endfunction
+
+                  task run_phase(uvm_phase phase);
+                  super.run_phase(phase);
+                  repeat(2) begin
+                  req = seq_item::type_id::create("req");
+                  assert(req.randomize());
+                  `uvm_info(get_name(), $sformatf("Send req =\n%0s", req.sprint() ), UVM_NONE);
+                  // Use the socket to sent data
+                  socket_i.b_transport(req,delay);
+                  end
+                  endtask
+                  endclass
+
+
+                 class target extends uvm_component;
+                 `uvm_component_utils(target)
+
+                 // Declare a blocking target socket
+                 uvm_tlm_b_target_socket #(target, seq_item) socket_t;
+
+                 function new(string name = "target", uvm_component parent = null);
+                  super.new(name, parent);
+                //Create an instance of the target socket
+                 socket_t = new("socket_t", this);
+                 endfunction
+
+                virtual task b_transport(seq_item req, uvm_tlm_time tlm_delay);
+               `uvm_info(get_type_name(), $sformatf("Received payload =\n%s", req.sprint()), UVM_NONE);
+                endtask
+                endclass
 
 
 
