@@ -11,6 +11,8 @@
 
 ![hjhj drawio (2)](https://user-images.githubusercontent.com/110447788/200188742-62dda45a-548d-4a8b-a0f9-c68fff568086.png)
 
+
+
 **Code Snippet:**      
 
                   class initiator extends uvm_component;
@@ -66,7 +68,7 @@
 
 
 
-
+In this example, we are using tlm sockets which enable the bidirectional data transfer between the initiator and target component. Here, we are creating a seq_item class by extending the uvm_sequence_item class which is already present in the object class. Using `uvm_object_utils we are registering our "seq_item" class. Then, create the constructor [function new()]for the class "seq_item".
 
 
 
