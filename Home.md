@@ -89,7 +89,8 @@ Here, we are declaring a target class by extending uvm_component. Using uvm_comp
 
 
 **Output Snap:**
-
+![dddd drawio](https://user-images.githubusercontent.com/110447788/200241569-ff9ca1e0-4d89-4b12-96eb-22a6efcc436d.png)
+ In the above output, we are transferring the data between the initiator and target with the help of tlm sockets. Here there are three variables a, b, and c in which a and b are random variables. Here, we are transferring the data with the help of the initiator and target of tlm sockets.
 
 **GitHub code link:**
 
