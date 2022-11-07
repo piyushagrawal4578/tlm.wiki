@@ -8,10 +8,7 @@
               uvm_tlm_b_initiator_socket     
               uvm_tlm_b_target_socket
 
-
-![hjhj drawio (2)](https://user-images.githubusercontent.com/110447788/200188742-62dda45a-548d-4a8b-a0f9-c68fff568086.png)
-
-
+![dddd-Page-2 drawio](https://user-images.githubusercontent.com/110447788/200242991-ef2305cf-aa24-4317-9b62-6821395a2d4e.png)
 
 **Code Snippet:**      
 
@@ -66,30 +63,14 @@
                 endtask
                 endclass
 
-
-
 In this example, we are using tlm sockets which enable the bidirectional data transfer between the initiator and target component. Here, we are creating a seq_item class by extending the uvm_sequence_item class which is already present in the object class. Using `uvm_object_utils we are registering our "seq_item" class. Then, create the constructor [function new()]for the class "seq_item".       
 Here, we are declaring an initiator class by extending uvm_component. Using uvm_component_utils we are registering the initiator class. In the initiator class, we are declaring a blocking initiator socket by **uvm_tlm_b_initiator_socket**  and then create the constructor [function new()] for the class initiator.  Create them in the build phase and connect them in the connect phase by calling connect().  In the build_phase we are creating an instance of the socket. In the run_phase let us generate 2 packets and sent them via socket and here we are using socket to send the data.  
 Here, we are declaring a target class by extending uvm_component. Using uvm_component_utils we are registering the target class. Then, create the constructor [function new()]for the class "target". Here , we are declaring a blocking target socket by **uvm_tlm_b_target_socket** and creating a instance of the target socket.  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Output Snap:**
+
 ![dddd drawio](https://user-images.githubusercontent.com/110447788/200241569-ff9ca1e0-4d89-4b12-96eb-22a6efcc436d.png)
+
  In the above output, we are transferring the data between the initiator and target with the help of tlm sockets. Here there are three variables a, b, and c in which a and b are random variables. Here, we are transferring the data with the help of the initiator and target of tlm sockets.
 
 **GitHub code link:**
